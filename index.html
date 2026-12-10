@@ -7,6 +7,8 @@
     <meta name="theme-color" content="#0D2F6F">
     <title>Rame Tapi Tidak Tenang — E-book Gratis | Costify</title>
     <link rel="stylesheet" href="style.css">
+    <!-- Muat gambar hero lebih awal supaya halaman terasa cepat -->
+    <link rel="preload" as="image" href="assets/hero-bg.webp">
 
     <!-- Gaya cadangan untuk kartu terima kasih (aman walau style.css belum punya) -->
     <style>
@@ -25,6 +27,47 @@
         #successMessage .success-back {
             margin-top: 16px; background: none; border: 0; cursor: pointer;
             text-decoration: underline; font: inherit; color: inherit; opacity: .7;
+        }
+
+        /* ---------- HERO DENGAN GAMBAR LATAR ----------
+           Gambar: assets/hero-bg.webp (1672 x 941, foto kafe tanpa teks, sisi kirinya sudah gelap).
+           Teks hero tetap teks biasa di index.html, jadi bisa diedit kapan saja.
+           Di laptop: sisi kiri lebih gelap supaya teks terbaca, sisi kanan memperlihatkan foto.
+           Atur gelap/terang dengan mengubah angka di rgba(13, 47, 111, ANGKA) (0 = bening, 1 = pekat).
+           Mockup e-book terpisah disembunyikan karena foto sudah memuat buku.
+           Untuk mematikan semuanya: hapus kata hero-photo pada <section class="hero hero-photo"> */
+        .hero.hero-photo {
+            background-image:
+                linear-gradient(90deg, rgba(13, 47, 111, .78) 0%, rgba(13, 47, 111, .62) 42%, rgba(13, 47, 111, .15) 100%),
+                url("assets/hero-bg.webp");
+            background-size: cover;
+            background-position: right bottom;
+            background-repeat: no-repeat;
+        }
+        .hero.hero-photo .eyebrow { color: #F5A400; }
+        .hero.hero-photo h1,
+        .hero.hero-photo .hero-description,
+        .hero.hero-photo .hero-micro,
+        .hero.hero-photo .trust-points span {
+            color: #fff;
+        }
+        /* bayangan lembut supaya huruf tetap tajam di atas bagian foto yang terang (mis. lampu) */
+        .hero.hero-photo .eyebrow,
+        .hero.hero-photo h1,
+        .hero.hero-photo .hero-description,
+        .hero.hero-photo .hero-micro {
+            text-shadow: 0 2px 14px rgba(8, 24, 60, .55);
+        }
+        .hero.hero-photo .hero-book-area { display: none; }
+
+        /* HP: teks memenuhi lebar layar, jadi lapisan dibuat rata */
+        @media (max-width: 768px) {
+            .hero.hero-photo {
+                background-image:
+                    linear-gradient(rgba(13, 47, 111, .84), rgba(13, 47, 111, .84)),
+                    url("assets/hero-bg.webp");
+                background-position: 72% bottom;
+            }
         }
     </style>
 </head>
@@ -48,7 +91,7 @@
     <main>
 
         <!-- HERO -->
-        <section class="hero">
+        <section class="hero hero-photo">
             <div class="container hero-grid">
 
                 <div class="hero-content">
@@ -61,29 +104,20 @@
                     </h1>
 
                     <p class="hero-description">
-                        Banyak owner sibuk mengejar omzet,
-                        tetapi tetap merasa uang tidak pernah
-                        benar-benar tinggal.
-                        <strong>Bisa jadi masalahnya bukan kurang ramai.</strong>
-                        Ada kebocoran kecil yang terjadi setiap hari
-                        dan perlahan menggerus profit.
-                        <br><br>
-                        E-book ini membantu Anda melihat ke mana saja uang bisa
-                        “menghilang” di operasional, dengan bahasa sederhana.
+                        <strong>Masalahnya</strong> bukan kurang ramai, tapi
+                        <strong>kebocoran kecil</strong> yang terjadi tiap hari
+                        dan diam-diam <strong>menggerus profit</strong> Anda.
+                        E-book ini membantu Anda menemukan di mana kebocoran itu.
                     </p>
 
+
                     <div class="hero-buttons">
-                        <a href="#download" class="btn btn-primary">Dapatkan E-book Gratis</a>
+                        <a href="#download" class="btn btn-primary">Dapatkan E-book Gratis Sekarang</a>
                         <a id="videoLink" href="#video" class="btn btn-secondary">Lihat Penjelasannya</a>
                     </div>
 
                     <p class="hero-micro">Gratis · Langsung dikirim ke email Anda</p>
 
-                    <div class="trust-points">
-                        <span>✓ Praktis</span>
-                        <span>✓ Bahasa sederhana</span>
-                        <span>✓ Untuk owner F&B</span>
-                    </div>
 
                 </div>
 
