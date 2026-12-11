@@ -6,6 +6,7 @@
     <meta name="description" content="Rame Tapi Tidak Tenang — E-book gratis Costify untuk membantu owner F&B memahami perjalanan setiap rupiah hingga menjadi profit.">
     <meta name="theme-color" content="#0D2F6F">
     <title>Rame Tapi Tidak Tenang — E-book Gratis | Costify</title>
+    <link rel="icon" type="image/webp" href="assets/logo-icon.webp">
     <link rel="stylesheet" href="style.css">
     <!-- Muat gambar hero lebih awal supaya halaman terasa cepat -->
     <link rel="preload" as="image" href="assets/hero-bg.webp">
@@ -69,6 +70,63 @@
                 background-position: 72% bottom;
             }
         }
+
+        /* ---------- LOGO ASLI COSTIFY ---------- */
+        /* Header (latar putih) memakai logo biru navy; footer (latar biru tua) memakai logo putih. */
+        .brand-logo-full {
+            height: 52px;
+            width: auto;
+            display: block;
+        }
+        .footer {
+            background: #0D2F6F;
+            color: #fff;
+        }
+        .footer p { color: rgba(255, 255, 255, .78); }
+        .footer-logo {
+            height: 56px;
+            width: auto;
+            display: block;
+        }
+        @media (max-width: 480px) {
+            .brand-logo-full { height: 44px; }
+            .footer-logo { height: 48px; }
+        }
+
+        /* ---------- KARTU PRAKTISI (FOTO + NAMA) ---------- */
+        .author-card {
+            display: grid;
+            grid-template-columns: minmax(0, 240px) minmax(0, 1fr);
+            gap: 32px;
+            align-items: center;
+        }
+        .author-photo { margin: 0; }
+        .author-photo img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 18px;
+            box-shadow: 0 10px 30px rgba(13, 47, 111, .18);
+        }
+        .author-photo figcaption {
+            margin-top: 12px;
+            text-align: center;
+            line-height: 1.35;
+        }
+        .author-photo figcaption strong {
+            display: block;
+            font-size: 1.05rem;
+            color: #0D2F6F;
+        }
+        .author-photo figcaption span {
+            display: block;
+            font-size: .9rem;
+            color: #5b6575;
+        }
+        @media (max-width: 640px) {
+            .author-card { grid-template-columns: 1fr; }
+            .author-photo { max-width: 260px; margin: 0 auto; }
+        }
     </style>
 </head>
 
@@ -78,11 +136,7 @@
     <header class="site-header">
         <div class="container header-inner">
             <a href="#" class="brand">
-                <div class="brand-mark">C</div>
-                <div class="brand-text">
-                    <strong>COSTIFY</strong>
-                    <span>Every Number Tells a Story</span>
-                </div>
+                <img class="brand-logo-full" src="assets/logo-costify-navy.webp" alt="Costify — Every Number Tells a Story" width="154" height="52">
             </a>
         </div>
     </header>
@@ -392,17 +446,20 @@
         <section class="section section-light author-section">
             <div class="container narrow">
                 <div class="author-card">
-                    <div class="author-stat">
-                        <strong>30</strong>
-                        <span>tahun di operasional F&amp;B</span>
-                    </div>
+                    <figure class="author-photo">
+                        <img src="assets/sugeng.webp" alt="Sugeng Nurhadi, praktisi F&amp;B" width="600" height="750" loading="lazy">
+                        <figcaption>
+                            <strong>Sugeng Nurhadi</strong>
+                            <span>Praktisi F&amp;B, 30 tahun pengalaman</span>
+                        </figcaption>
+                    </figure>
                     <div>
                         <span class="eyebrow">DI BALIK COSTIFY</span>
                         <h2>Dibuat dari lapangan, <span>bukan dari teori.</span></h2>
                         <p>
-                            E-book dan sistem Costify disusun oleh praktisi yang
-                            puluhan tahun berada di dapur, gudang, dan kasir
-                            bisnis F&amp;B. Setiap contoh berangkat dari masalah
+                            E-book dan sistem Costify disusun oleh Sugeng Nurhadi,
+                            praktisi yang puluhan tahun berada di dapur, gudang,
+                            dan kasir bisnis F&amp;B. Setiap contoh berangkat dari masalah
                             yang benar-benar terjadi di outlet.
                         </p>
                     </div>
@@ -618,10 +675,7 @@
     <footer class="footer">
         <div class="container footer-inner">
 
-            <div>
-                <strong>COSTIFY</strong>
-                <span>Every Number Tells a Story</span>
-            </div>
+            <img class="footer-logo" src="assets/logo-costify-putih.webp" alt="Costify — Every Number Tells a Story" width="166" height="56" loading="lazy">
 
             <p>
                 ©
